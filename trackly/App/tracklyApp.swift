@@ -11,7 +11,7 @@ import SwiftUI
 struct tracklyApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            //ContentView() first window
         }
     }
 }
