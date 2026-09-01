@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct tracklyApp: App {
+
+    private let container = AppContainer(useMock: true)
+
     var body: some Scene {
         WindowGroup {
-            //ContentView() first window
+            OrdersView(
+                viewModel: container.makeOrdersViewModel()
+            )
         }
     }
 }

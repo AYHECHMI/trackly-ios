@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		58FAD1DA304705E40020387A /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 58FAD1D9304705E40020387A /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		58FAD19A30447BD60020387A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -22,6 +26,19 @@
 			remoteInfo = trackly;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		58FAD1DE304705EA0020387A /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		58FAD18C30447BD40020387A /* trackly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = trackly.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				58FAD1DA304705E40020387A /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +96,7 @@
 				58FAD18E30447BD40020387A /* trackly */,
 				58FAD19C30447BD60020387A /* tracklyTests */,
 				58FAD1A630447BD60020387A /* tracklyUITests */,
+				58FAD1D8304705E40020387A /* Frameworks */,
 				58FAD18D30447BD40020387A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -92,6 +111,13 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		58FAD1D8304705E40020387A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -102,6 +128,7 @@
 				58FAD18830447BD40020387A /* Sources */,
 				58FAD18930447BD40020387A /* Frameworks */,
 				58FAD18A30447BD40020387A /* Resources */,
+				58FAD1DE304705EA0020387A /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -112,6 +139,7 @@
 			);
 			name = trackly;
 			packageProductDependencies = (
+				58FAD1D9304705E40020387A /* Alamofire */,
 			);
 			productName = trackly;
 			productReference = 58FAD18C30447BD40020387A /* trackly.app */;
@@ -195,6 +223,9 @@
 			);
 			mainGroup = 58FAD18330447BD40020387A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				58FAD1D7304704920020387A /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 58FAD18D30447BD40020387A /* Products */;
 			projectDirPath = "";
@@ -578,6 +609,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		58FAD1D7304704920020387A /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		58FAD1D9304705E40020387A /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 58FAD1D7304704920020387A /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 58FAD18430447BD40020387A /* Project object */;
 }

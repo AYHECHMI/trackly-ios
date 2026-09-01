@@ -23,3 +23,25 @@ struct Order: Identifiable, Equatable, Sendable {
         case cancelled
     }
 }
+
+extension Order.Status {
+
+    var title: String {
+        switch self {
+        case .confirmed:
+            "Commande confirmée"
+
+        case .shipped:
+            "Commande expédiée"
+
+        case .inTransit:
+            "En cours de livraison"
+
+        case .delivered:
+            "Livrée"
+
+        case .cancelled:
+            "Annulée"
+        }
+    }
+}
