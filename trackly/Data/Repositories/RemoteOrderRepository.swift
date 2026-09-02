@@ -15,10 +15,38 @@ struct RemoteOrderRepository: OrderRepository {
     }
 
     func fetchOrders() async throws -> [Order] {
-        let dtoList = try await apiService.fetchOrders()
+        do {
+            let dtoList = try await apiService.fetchOrders()
 
-        return dtoList.map {
-            $0.toDomain()
+            return dtoList.map {
+                $0.toDomain()
+            }
+
+        } catch let error as NetworkError {
+            throw map(error)
+        }
+    }
+
+    private func map(_ error: NetworkError) -> OrderError {
+        switch error {
+
+        case .noConnection:
+            .offline
+
+        case .unauthorized, .forbidden:
+            .unauthorized
+
+        case .notFound, .serverError, .timeout:
+            .unavailable
+
+        case .decodingError:
+            .invalidData
+
+        case .cancelled:
+            .cancelled
+
+        case .unknown:
+            .unknown
         }
     }
 }

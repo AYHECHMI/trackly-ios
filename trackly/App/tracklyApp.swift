@@ -10,7 +10,7 @@ import SwiftUI
 @main
 struct tracklyApp: App {
 
-    private let container = AppContainer(useMock: true)
+    private let container = AppContainer(useMock: false)
 
     var body: some Scene {
         WindowGroup {

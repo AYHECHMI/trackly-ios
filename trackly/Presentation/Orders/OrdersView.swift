@@ -31,20 +31,33 @@ struct OrdersView: View {
     @ViewBuilder
     private var content: some View {
         switch viewModel.state {
-
-        case .idle:
-            Text("Initialisation...")
-
-        case .loading:
-            ProgressView("Chargement...")
-
-        case let .loaded(orders):
-            List(orders) { order in
-                Text("Commande #\(order.reference)")
-            }
-
-        case let .error(message):
-            Text(message)
+                
+            case .idle:
+                Text("Initialisation...")
+                
+            case .loading:
+                ProgressView("Chargement...")
+                
+            case let .loaded(orders):
+                List(orders) { order in
+                    Text("Commande #\(order.reference)")
+                }
+                
+            case let .error(message):
+                ContentUnavailableView {
+                    Label(
+                        "Une erreur est survenue",
+                        systemImage: "wifi.exclamationmark"
+                    )
+                } description: {
+                    Text(message)
+                } actions: {
+                    Button("Réessayer") {
+                        Task {
+                            await viewModel.loadOrders()
+                        }
+                    }
+                }
         }
     }
 }

@@ -13,15 +13,17 @@ protocol OrderAPIServiceProtocol: Sendable {
 }
 
 struct OrderAPIService: OrderAPIServiceProtocol {
-
+    
+    private let apiClient: any APIClientProtocol
+    
+    init(apiClient: any APIClientProtocol) {
+        self.apiClient = apiClient
+    }
+    
     func fetchOrders() async throws -> [OrderDTO] {
-        try await AF
-            .request(
-                APIEndpoint.orders.url,
-                method: .get
-            )
-            .validate()
-            .serializingDecodable([OrderDTO].self)
-            .value
+        try await apiClient.request(
+            .orders,
+            as: [OrderDTO].self
+        )
     }
 }

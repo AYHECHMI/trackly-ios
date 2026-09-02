@@ -14,7 +14,7 @@ nonisolated struct OrderDTO: Decodable, Sendable {
     let id: String
     let reference: String
     let status: String
-    let expectedDeliveryDate: String?
+    let expectedDeliveryDate: Date?
     let totalAmount: Decimal
 }
 
@@ -25,7 +25,7 @@ extension OrderDTO {
             id: id,
             reference: reference,
             status: Order.Status(rawValue: status) ?? .confirmed,
-            expectedDeliveryDate: nil,
+            expectedDeliveryDate: expectedDeliveryDate,
             totalAmount: totalAmount
         )
     }

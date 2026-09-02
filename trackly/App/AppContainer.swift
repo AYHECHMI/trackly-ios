@@ -11,11 +11,15 @@ final class AppContainer {
 
     private let orderRepository: any OrderRepository
 
-    init(useMock: Bool = true) {
+    init(useMock: Bool = false) {
         if useMock {
             orderRepository = MockOrderRepository()
         } else {
-            let apiService = OrderAPIService()
+            let apiClient = APIClient()
+            
+            let apiService = OrderAPIService(
+                apiClient: apiClient
+            )
             
             orderRepository = RemoteOrderRepository(
                 apiService: apiService

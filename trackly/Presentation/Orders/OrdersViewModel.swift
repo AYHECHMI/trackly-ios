@@ -29,22 +29,47 @@ final class OrdersViewModel {
     }
 
     func loadOrders() async {
-        print("➡️ loadOrders() appelé")
-
         state = .loading
 
         do {
             let orders = try await getOrdersUseCase.execute()
 
-            print("✅ \(orders.count) commandes reçues")
-
             state = .loaded(orders)
-        } catch {
-            print("❌ Erreur : \(error)")
+
+        } catch let error as OrderError {
 
             state = .error(
-                "Impossible de charger les commandes."
+                message(for: error)
             )
+
+        } catch {
+
+            state = .error(
+                "Une erreur inattendue est survenue."
+            )
+        }
+    }
+
+    private func message(for error: OrderError) -> String {
+        switch error {
+
+        case .offline:
+            "Aucune connexion Internet."
+
+        case .unauthorized:
+            "Votre session a expiré."
+
+        case .unavailable:
+            "Le service est temporairement indisponible."
+
+        case .invalidData:
+            "Impossible de lire les données reçues."
+
+        case .cancelled:
+            "Le chargement a été annulé."
+
+        case .unknown:
+            "Une erreur est survenue."
         }
     }
 }

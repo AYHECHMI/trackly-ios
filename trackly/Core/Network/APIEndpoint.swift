@@ -7,7 +7,7 @@
 
 
 nonisolated enum APIEndpoint {
-    static let baseURL = "https://api.example.com"
+    static let baseURL = "https://6a96db260e3240db9061744f.mockapi.io/api/v1"
 
     case orders
 
